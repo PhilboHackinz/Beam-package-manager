@@ -3,6 +3,21 @@
 # SPDX-License-Identifier: MPL-2.0
 -->
 
+# Beam — Prism-OS's package engine
+
+Beam is the package engine for [Prism-OS](https://github.com/PhilboHackinz/Prism-OS). This repository is a pinned fork of AerynOS's OS tools (`moss` + `boulder`), pinned at upstream commit `d9c7d289` (v0.26.10) — see [UPSTREAM.md](UPSTREAM.md) for the full upstream index at the pin.
+
+Beam is built in two stages:
+
+- **Beam Core (today):** Prism's `beam` commands wrap the system package manager, with btrfs snapshots and undo underneath.
+- **Beam Store (milestone M7):** this fork becomes the engine under those same commands — a `.deb`-to-`.stone` converter, a content-addressed store, stateless `/usr`, bundles, and Beam-only features such as OS branches, per-agent layers, and proof of origin. The M7 gate: *replaces apt under Beam with every earlier test still passing.*
+
+Beam-specific documentation lives in [BEAM.md](BEAM.md). Everything below this section is the upstream AerynOS documentation, kept verbatim.
+
+**Contributing:** this fork is developed AI-assisted and welcomes contributors who work the same way — Rust, tests first, small reviewable changes. Upstream does not accept AI-authored contributions, so Beam work stays in this fork and is never submitted upstream as-is. The project owner reviews and merges everything personally; nothing lands on `main` without that review.
+
+---
+
 # aerynOS OS Tools
 
 The core package management and building tools for [aerynOS](https://aerynos.com) written in Rust along with the required shared libraries used to make it all work and centered around aerynOS' native `.stone` package format.
